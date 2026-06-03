@@ -137,8 +137,8 @@ function codeLabel(codes) {
   return codes.join(" → ");
 }
 
-function renderState(item) {
-  return `<div class="rule-card code-card">
+function renderState(item, extraClass = "") {
+  return `<div class="rule-card code-card ${extraClass}">
     <span class="code-arrow ${item.tone} ${item.size} dir-${item.dir}">${{ up: "↑", right: "→", down: "↓", left: "←" }[item.dir]}</span>
   </div>`;
 }
@@ -157,7 +157,7 @@ function renderExampleRow(start, codes, end) {
     <span class="rule-arrow code-link-arrow">&rarr;</span>
     ${renderCodePath(codes)}
     <span class="rule-arrow code-link-arrow">&rarr;</span>
-    ${renderState(end)}
+    ${renderState(end, "code-result-card")}
   </div>`;
 }
 
@@ -179,7 +179,7 @@ function renderGuideDiagram(examples) {
       <span class="rule-arrow code-link-arrow">&rarr;</span>
       ${renderCode(examples.pair.codes[1])}
       <span class="rule-arrow code-link-arrow">&rarr;</span>
-      ${renderState(examples.pair.end)}
+      ${renderState(examples.pair.end, "code-result-card code-main-result")}
     </div>
     <div class="code-branch-arrow" aria-hidden="true">
       <span>&darr;</span>
@@ -188,7 +188,7 @@ function renderGuideDiagram(examples) {
       <span class="code-branch-spacer" aria-hidden="true"></span>
       ${renderCode(examples.branch.code)}
       <span class="rule-arrow code-link-arrow">&rarr;</span>
-      ${renderState(examples.branch.end)}
+      ${renderState(examples.branch.end, "code-result-card")}
     </div>
     <div class="code-mini-examples">${miniRows}</div>
   </div>`;
@@ -205,7 +205,7 @@ function renderBoard(exampleRows, targetStart, targetCodes, targetEnd = null) {
       <span class="rule-arrow code-link-arrow">&rarr;</span>
       ${renderCodePath(targetCodes)}
       <span class="rule-arrow code-link-arrow">&rarr;</span>
-      ${targetEnd ? renderState(targetEnd) : '<div class="rule-card missing-card"><span class="missing-mark">?</span></div>'}
+      ${targetEnd ? renderState(targetEnd, "code-result-card code-problem-result") : '<div class="rule-card missing-card code-problem-result"><span class="missing-mark">?</span></div>'}
     </div>
   </div>`;
 }
